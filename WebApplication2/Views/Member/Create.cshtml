@@ -13,12 +13,17 @@
     </div>
 </div>
 
-<form asp-action="Create" method="post" class="card-r form-card">
+<form asp-action="Create" method="post" class="card-r form-card" enctype="multipart/form-data">
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
     <div class="form-section">
         <h2 class="form-section-title">Personal info</h2>
         <p class="form-section-hint">Email and phone must be unique.</p>
         <div class="form-grid">
+            <div class="field full">
+                <label asp-for="photo">photo</label>
+                <input asp-for="photo" class="input-r " type="file"  />
+                <span asp-validation-for="photo" class="field-error"></span>
+            </div>
             <div class="field full">
                 <label asp-for="Name">Full name</label>
                 <input asp-for="Name" class="input-r" placeholder="e.g. Ahmed Hassan" />

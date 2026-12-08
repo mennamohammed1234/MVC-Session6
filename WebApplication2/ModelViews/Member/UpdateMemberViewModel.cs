@@ -6,6 +6,7 @@ namespace WebApplication2.ModelViews.Member
     public class UpdateMemberViewModel
     {
         public int Id { get; set; }
+        public IFormFile photo { get; set; } = null!;
         public string Name { get; set; } = null!;
 
         [Required]

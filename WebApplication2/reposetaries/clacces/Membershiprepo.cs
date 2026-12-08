@@ -21,5 +21,10 @@ namespace WebApplication2.reposetaries.interfaces
             var memberships = _gymcontext.Membership.Include(MEM => MEM.Member).Include(Mem => Mem.Plane).ToListAsync(ct);
             return await memberships;
         }
+
+      public async  Task<DateTime?> GetLatestTimeMembership(int meberid, DateTime now, CancellationToken ct)
+        {
+            return await _gymcontext.Membership.Where(mem => mem.MemberId == meberid && mem.EndDate > now).MaxAsync(mem => mem.EndDate, ct);
+        }
     }
 }

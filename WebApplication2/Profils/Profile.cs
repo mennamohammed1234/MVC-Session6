@@ -3,6 +3,7 @@ using AutoMapper.Execution;
     using WebApplication2.Entites;
 using WebApplication2.ModelViews.Member;
 using WebApplication2.ModelViews.MemberShip;
+using WebApplication2.ModelViews.plane;
 using WebApplication2.ModelViews.Trainer;
 namespace WebApplication2.Profils
 {
@@ -83,6 +84,9 @@ namespace WebApplication2.Profils
                 .ForMember(des => des.Speciality, opt => opt.MapFrom(src => src.Speciality.ToString()));
             CreateMap<Membership, MembershipViewModel>().ForMember(des => des.PlaneName, opt => opt.MapFrom(src => src.Plane.Name))
                .ForMember(des => des.MemberName, opt => opt.MapFrom(src => src.Member.Name));
+
+            CreateMap<Plane, PlanelistModelView>();
+            CreateMap<Entites.Member, Mmeberlistviewmodel>();
 
         }
     }

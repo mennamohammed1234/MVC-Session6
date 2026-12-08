@@ -65,5 +65,12 @@ namespace WebApplication2.reposetaries.clacces
            await _dbSet.AddAsync(entity, ct);
             return await saveacanges(ct);
         }
+
+      public async  Task<IEnumerable<Tentity>> GetAllwithPredicAsync(Expression<Func<Tentity, bool>> pred, bool Tracked, CancellationToken ct)
+        {
+            if(Tracked) return await _dbSet.Where(pred).ToListAsync(ct);
+            return await _dbSet.AsNoTracking().Where(pred).ToListAsync(ct);
+
+        }
     }
 }

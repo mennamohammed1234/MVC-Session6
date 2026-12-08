@@ -12,12 +12,14 @@ namespace WebApplication2.Service.clacss
         private IMapper _mapper;
         private IMemberRepo _memberRepo;
         private IMembershiprepocs _membershipRepo;
+        private IAttachment _attachment;
 
-        public MemberService(IMemberRepo memberRepo , IMembershiprepocs membershiprepocs, IMapper mapper) {
+        public MemberService(IMemberRepo memberRepo , IMembershiprepocs membershiprepocs ,IAttachment attachment, IMapper mapper) {
 
             _mapper=mapper;
             _memberRepo=memberRepo;
             _membershipRepo=membershiprepocs;
+            _attachment = attachment;
         }
 
         public async Task<IEnumerable<MemberIIndexModelView>> indexmember(bool tracked, CancellationToken ct)
@@ -60,8 +62,12 @@ namespace WebApplication2.Service.clacss
                 return false;
          if (await _memberRepo.getEntityAsync(member => member.Phone == updateMemberView.Phone & member.Id != updateMemberView.Id, ct) != null)
                 return false;
-         _mapper .Map(updateMemberView,member);
 
+         var stream=updateMemberView.photo.OpenReadStream();
+            var filename=updateMemberView.photo.FileName;
+            var filepath =await _attachment.uploadfile(stream, filename, "photos", ct);
+        var member1= _mapper .Map(updateMemberView,member);
+            member1.Photo = filepath;
             await _memberRepo.UpdateasAsync(ct);
             return true;
          
@@ -96,8 +102,11 @@ namespace WebApplication2.Service.clacss
         public async Task<bool> AddMember(CreateMemberViewModel CreateMember, CancellationToken ct)
         {
            if(CreateMember==null )return false;
+           var stream=CreateMember.photo.OpenReadStream();
+           var filename=CreateMember.photo.FileName;
+            var filepath =await  _attachment.uploadfile(stream, filename, "Photos", ct);
            var member=_mapper.Map<Member>(CreateMember);
-
+            member.Photo = filepath;
            return await _memberRepo.AddAsync(member, ct) > 0;
         }
     }

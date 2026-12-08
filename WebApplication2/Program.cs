@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using WebApplication2.Dataseeding;
 using WebApplication2.Dbcontext;
+using WebApplication2.Extensions;
 using WebApplication2.reposetaries.clacces;
 using WebApplication2.reposetaries.interfaces;
 using WebApplication2.Service.clacss;
@@ -9,7 +11,7 @@ namespace WebApplication2
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static   async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +26,7 @@ namespace WebApplication2
 
             builder.Services.AddScoped<IplaneSevice, PlaneService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-
+            builder.Services.AddScoped<IAttachment, Attachment>();
             builder.Services.AddScoped<ITrainerService, TrainerServic>();
 
             builder.Services.AddAutoMapper(config => config.AddProfile(new Profils.Profile()));
@@ -34,6 +36,7 @@ namespace WebApplication2
 
             var app = builder.Build();
 
+            await app.seedandmigrateasync();
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {

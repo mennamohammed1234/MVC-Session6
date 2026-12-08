@@ -48,7 +48,7 @@ namespace WebApplication2.Controllers
             
             if(! await _planesevice.EditForm(id, plane, ct))
             {
-                TempData["Erorr Message"] = "plan cant be Edited";
+                TempData["ErorrMessage"] = "plan cant be Edited";
                 return RedirectToAction("Index");
             }
 

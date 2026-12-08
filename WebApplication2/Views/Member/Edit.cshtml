@@ -20,6 +20,11 @@
         <h2 class="form-section-title">Contact</h2>
         <p class="form-section-hint">Email and phone must be unique.</p>
         <div class="form-grid">
+            <div class="field full">
+                <label asp-for="photo">photo</label>
+                <input asp-for="photo" class="input-r " type="file" />
+                <span asp-validation-for="photo" class="field-error"></span>
+            </div>
             <div class="field">
                 <label asp-for="Email"></label>
                 <input asp-for="Email" class="input-r" />
